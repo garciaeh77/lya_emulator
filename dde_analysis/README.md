@@ -44,10 +44,11 @@ to evaluate the likelihood.
 
 The published eBOSS analysis uses:
 
-- redshift cut $z \ge 2.6$ (11 slices, $2.6 \le z \le 4.6$)
-- $\times 1000$ covariance boost on the four lowest-$k$ bins per slice ($k < 0.003$ s/km)
+- DDE covariance-boost chain: $2.6 \le z \le 4.0$ (8 slices, 280 data points)
+- $\Lambda$CDM reference: $z = 2.6$--$4.6$ (11 slices), standard eBOSS covariance, $\epsilon=0$
+- $\times 1000$ covariance boost on the four lowest-$k$ bins per DDE slice ($k < 0.003$ s/km; 32 bins, $N_{\mathrm{eff}}=248$)
 - `include_emu=0` (data covariance only; emulator uncertainty is not added)
-- $\epsilon \in [0, 2]$ in the free-$\epsilon$ chain; $\epsilon=0$ in the $\Lambda$CDM reference
+- $\epsilon \in [0, 2]$ in the free-$\epsilon$ chain
 
 ## Use
 
@@ -60,7 +61,7 @@ like = DDELikelihood(
     basedir="...",          # lyaemu training directory
     traindir="...",
     min_z=2.6,
-    max_z=4.6,
+    max_z=4.0,
     epsilon=1.0,
     garza_cov_boost=1000.0,
 )

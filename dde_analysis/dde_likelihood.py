@@ -25,13 +25,47 @@ class DDELikelihood(LikelihoodClass):
     ----------
     epsilon : float
         Template amplitude. 0 = LCDM, 1 = full Union3 DDE prediction.
+    garza_cov_boost : float or None
+        If set, inflate covariance for eBOSS k bins below the Garza template
+        k_min by this factor on the diagonal (via C' = D C D).
     All other arguments passed directly to LikelihoodClass.
     """
 
-    def __init__(self, *args, epsilon=1.0, **kwargs):
+    def __init__(self, *args, epsilon=1.0, garza_cov_boost=None, **kwargs):
         self.epsilon = epsilon
+        self.garza_cov_boost = garza_cov_boost
+        self._boosted_full_cov = None
         self.template_fn = make_template_interpolator()
         super().__init__(*args, **kwargs)
+        if garza_cov_boost is not None:
+            from .boss_cov_garza_boost import (
+                boost_garza_noverlap_covariance,
+                load_boss_dr14_full_covariance,
+            )
+            cov, kf, _z, nz, _nk = load_boss_dr14_full_covariance()
+            boosted, _ = boost_garza_noverlap_covariance(
+                cov, kf, nz, boost_factor=garza_cov_boost
+            )
+            self._boosted_full_cov = boosted
+            self.precompute_inverse_cov()
+
+    def get_BOSS_error(self, zbin):
+        """Optionally use Garza no-overlap covariance inflation."""
+        if self._boosted_full_cov is None:
+            return super().get_BOSS_error(zbin)
+        sdssz = self.sdss.get_redshifts()
+        sdssz = sdssz[(sdssz <= self.max_z) * (sdssz >= self.min_z)]
+        np.testing.assert_allclose(sdssz, self.zout, atol=1.0e-16)
+        if zbin < 0:
+            nuse = sdssz.shape[0]
+            nk = self.kf.shape[0]
+            return self._boosted_full_cov[: nuse * nk, : nuse * nk]
+        ii = np.where(
+            (self.sdss.redshifts < sdssz[zbin] + 0.01)
+            * (self.sdss.redshifts > sdssz[zbin] - 0.01)
+        )
+        rr = (np.min(ii), np.max(ii) + 1)
+        return self._boosted_full_cov[rr[0] : rr[1], rr[0] : rr[1]]
 
     def get_predicted(self, params):
         """

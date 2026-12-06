@@ -40,6 +40,9 @@ class CobayaDDELikelihoodClass(Likelihood, DDELikelihood):
     # DDE amplitude (can be fixed in config or sampled as input param "epsilon")
     epsilon: float = 0.0
 
+    # Inflate BOSS covariance for eBOSS k bins below Garza k_min (None = off)
+    garza_cov_boost: float = None
+
     # Required for Cobaya parameter parsing
     input_params_prefix: str = ""
 
@@ -62,6 +65,7 @@ class CobayaDDELikelihoodClass(Likelihood, DDELikelihood):
             loo_errors=self.loo_errors,
             sdss=self.sdss,
             epsilon=self.epsilon,
+            garza_cov_boost=self.garza_cov_boost,
         )
 
     def logp(self, **params_values):

@@ -114,9 +114,12 @@ def make_template_interpolator():
     def template(k_kms, z, epsilon=1.0):
         k_kms = np.asarray(k_kms)
         log_k = np.log10(k_kms)
+        # For k below the digitized support, use the boundary value at k_min
+        # (rather than forcing T-1 -> 0 through fill_value=0 behavior).
+        log_k_eval = np.where(log_k < log_k_grid[0], log_k_grid[0], log_k)
         points = np.column_stack([
-            np.full_like(log_k, z),
-            log_k
+            np.full_like(log_k_eval, z),
+            log_k_eval
         ])
         ratio = interp(points)
         return 1.0 + epsilon * ratio
