@@ -1,0 +1,31 @@
+run_name: endeavour_ddeeps_12c_minz26_maxz40_noboost
+description: "Free epsilon DDE chain, min_z=2.6, max_z=4.0, 12 MPI, no Garza cov boost. Proposal from the boosted max_z=4.0 chain."
+
+repo: /home1/hgarciae/lya_emulator
+python_venv: /home1/hgarciae/venvs/selfinus
+
+likelihood:
+  min_z: 2.6
+  max_z: 4.0
+  epsilon: sampled
+  garza_cov_boost: null
+  include_emu: false
+  lya_basedir: /home1/hgarciae/lya_emulator/dtau-48-48
+  lya_traindir: /home1/hgarciae/lya_emulator/dtau-48-48/trained_mf
+
+sampler:
+  use_covmat: true
+  covmat_dde: /home1/hgarciae/lya_emulator/dde_analysis/results/chains_dde_epsilon_12/dde_epsilon_endeavour_ddeeps_12c_minz26_maxz40_garza_boost.covmat
+  hprior: true
+  bhprior: true
+  oprior: false
+  resume: false
+  output_dir: /home1/hgarciae/lya_emulator/dde_analysis/results/chains_dde_epsilon_12
+  output_suffix: endeavour_ddeeps_12c_minz26_maxz40_noboost
+  rminus1_stop: 0.01
+  burn_in: 2000
+  max_samples: 80000
+
+logs:
+  stdout: /home1/hgarciae/lya_emulator/dde_analysis/results/chain_logs/endeavour_ddeeps_12c_minz26_maxz40_noboost_%j.out
+  stderr: /home1/hgarciae/lya_emulator/dde_analysis/results/chain_logs/endeavour_ddeeps_12c_minz26_maxz40_noboost_%j.err

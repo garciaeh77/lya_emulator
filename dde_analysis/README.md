@@ -33,8 +33,10 @@ https://github.com/sbird/lya_emulator
 | `template.py` | Interpolator for *R(k, z)* |
 | `templates/union3/*.csv` | Digitised Union3 response from Garza et al., Fig. 9 |
 | `boss_cov_garza_boost.py` | Optional covariance inflation for *k* bins below the template range |
-| `run_cobaya_epsilon_mcmc_minz26.py` | Primary free-`ε` MCMC (`z ≥ 2.6`) |
-| `run_cobaya_lcdm_epsilon0_mcmc_minz26.py` | Matched ΛCDM reference (`ε = 0`) |
+| `run_cobaya_epsilon_mcmc_minz26.py` | Primary free-`ε` MCMC (`COBAYA_MIN_Z`/`COBAYA_MAX_Z`, default `z=2.6`–`4.6`) |
+| `run_cobaya_lcdm_epsilon0_mcmc_minz26.py` | ΛCDM reference (`ε = 0`, `z=2.6`–`4.6`) |
+| `run_cobaya_lcdm_epsilon0_mcmc_minz26_maxz40.py` | ΛCDM reference matched to the DDE `z≤4.0` cut |
+| `cluster_runs/run_endeavour_ddeeps_12c_minz26_maxz40_garza_boost.slurm` | Paper DDE chain (`z=2.6`–`4.0`, Garza boost) |
 
 A trained `lyaemu` emulator (the `dtau-48-48` suite used in Bird et al. 2023)
 and the public eBOSS DR14 *P*1D measurements shipped with `lyaemu` are required

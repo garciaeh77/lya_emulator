@@ -1,0 +1,30 @@
+run_name: endeavour_lcdm_12c_minz26_maxz40_garza_boost
+description: "LCDM (epsilon=0), z=2.6-4.0, 12 MPI, Garza cov boost=1000. Matched to paper DDE maxz40 boost."
+
+repo: /home1/hgarciae/lya_emulator
+python_venv: /home1/hgarciae/venvs/selfinus
+
+likelihood:
+  min_z: 2.6
+  max_z: 4.0
+  epsilon: 0.0
+  garza_cov_boost: 1000
+  lya_basedir: /home1/hgarciae/lya_emulator/dtau-48-48
+  lya_traindir: /home1/hgarciae/lya_emulator/dtau-48-48/trained_mf
+
+sampler:
+  use_covmat: true
+  include_emu: false
+  hprior: true
+  bhprior: true
+  oprior: false
+  resume: false
+  output_dir: /home1/hgarciae/lya_emulator/dde_analysis/results/chains_lcdm_epsilon0
+  output_suffix: endeavour_lcdm_12c_minz26_maxz40_garza_boost
+  rminus1_stop: 0.01
+  burn_in: 2000
+  max_samples: 80000
+
+logs:
+  stdout: /home1/hgarciae/lya_emulator/dde_analysis/results/chain_logs/endeavour_lcdm_12c_minz26_maxz40_garza_boost_%j.out
+  stderr: /home1/hgarciae/lya_emulator/dde_analysis/results/chain_logs/endeavour_lcdm_12c_minz26_maxz40_garza_boost_%j.err

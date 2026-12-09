@@ -7,8 +7,10 @@ Preflight for the z=2.6-4.0 boosted DDE rerun.
    old 11-bin chi2 minus the z>4 blocks at the same vector.
 3. Frozen epsilon scan at the LCDM MAP over z<=4.0.
 
-Does not need the new chain. Run before submitting the max_z=4.0 chain:
+Does not need the new chain. Run on Endeavour before sbatch:
 
+  source /home1/hgarciae/venvs/selfinus/bin/activate
+  cd /home1/hgarciae/lya_emulator
   python dde_analysis/preflight_maxz40.py
 
 Count-only (no emulator / no MAP):

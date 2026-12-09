@@ -15,7 +15,9 @@ Does items 1-5 of the number-reconciliation list:
   4. Gelman-Rubin R-1 from each chain .progress file
   5. include_emu and garza_cov_boost from each Cobaya YAML
 
-Run:
+Run on Endeavour:
+  source /home1/hgarciae/venvs/selfinus/bin/activate
+  cd /home1/hgarciae/lya_emulator
   python dde_analysis/reconcile_chi2.py
 """
 
